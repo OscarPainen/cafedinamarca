@@ -1,0 +1,59 @@
+{
+    "name": "Sale",
+    "type": "object",
+    "properties": {
+        "sale_number": {
+            "type": "string",
+            "description": "N\u00famero de venta"
+        },
+        "staff_id": {
+            "type": "string",
+            "description": "ID del personal que realiz\u00f3 la venta"
+        },
+        "staff_name": {
+            "type": "string",
+            "description": "Nombre del personal que realiz\u00f3 la venta"
+        },
+        "items": {
+            "type": "array",
+            "description": "Productos vendidos",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "product_id": {
+                        "type": "string"
+                    },
+                    "product_name": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "cash_received": {
+            "type": "number",
+            "description": "Efectivo recibido en la venta"
+        },
+        "payment_method": {
+            "type": "string",
+            "enum": [
+                "Efectivo",
+                "Tarjeta",
+                "Transferencia"
+            ],
+            "default": "Efectivo",
+            "description": "M\u00e9todo de pago"
+        },
+        "notes": {
+            "type": "string",
+            "description": "Notas adicionales"
+        }
+    },
+    "required": [
+        "items",
+        "cash_received",
+        "staff_name"
+    ]
+}
