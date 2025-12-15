@@ -1,0 +1,45 @@
+{
+    "name": "Ingredient",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Nombre del insumo"
+        },
+        "unit": {
+            "type": "string",
+            "enum": [
+                "kg",
+                "g",
+                "L",
+                "ml",
+                "unidades"
+            ],
+            "default": "unidades",
+            "description": "Unidad de medida"
+        },
+        "current_stock": {
+            "type": "number",
+            "description": "Stock actual",
+            "default": 0
+        },
+        "min_stock": {
+            "type": "number",
+            "description": "Stock m\u00ednimo (alerta)",
+            "default": 10
+        },
+        "unit_cost": {
+            "type": "number",
+            "description": "Costo por unidad",
+            "default": 0
+        },
+        "supplier": {
+            "type": "string",
+            "description": "Proveedor"
+        }
+    },
+    "required": [
+        "name",
+        "unit"
+    ]
+}
