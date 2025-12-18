@@ -132,7 +132,7 @@ export default function Layout() {
 
                 <main className="flex-1 flex flex-col min-w-0">
                     <header className="bg-white border-b border-[var(--sli-line-color)] px-6 py-4 md:hidden">
-                        <div className="flex items-center gap-4">
+                        <div class Name="flex items-center gap-4">
                             <SidebarTrigger className="hover:bg-[var(--sli-wp-light-grey)] p-2 rounded-lg transition-colors duration-200" />
                             <Coffee className="w-6 h-6" style={{ color: 'var(--sli-teal)' }} />
                             <h1 className="text-xl font-bold" style={{ color: 'var(--sli-dark)' }}>Del Reino Coffee</h1>
