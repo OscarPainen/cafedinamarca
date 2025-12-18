@@ -1,0 +1,59 @@
+{
+    "name": "Product",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Nombre del producto"
+        },
+        "category": {
+            "type": "string",
+            "enum": [
+                "Caf\u00e9",
+                "T\u00e9",
+                "Pasteler\u00eda",
+                "Otros"
+            ],
+            "default": "Caf\u00e9",
+            "description": "Categor\u00eda del producto"
+        },
+        "cost": {
+            "type": "number",
+            "description": "Costo de producci\u00f3n",
+            "default": 0
+        },
+        "image_url": {
+            "type": "string",
+            "description": "URL de la imagen del producto"
+        },
+        "active": {
+            "type": "boolean",
+            "default": true,
+            "description": "Producto activo en el men\u00fa"
+        },
+        "ingredients": {
+            "type": "array",
+            "description": "Insumos necesarios para este producto",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "ingredient_id": {
+                        "type": "string"
+                    },
+                    "ingredient_name": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": "number"
+                    },
+                    "unit": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "name"
+    ]
+}
