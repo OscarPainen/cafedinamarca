@@ -95,14 +95,14 @@ export default function Staff() {
     };
 
     return (
-        <div className="p-4 md:p-8 min-h-screen" style={{ backgroundColor: 'var(--bg-main)' }}>
+        <div className="p-4 md:p-8 min-h-screen" style={{ backgroundColor: 'var(--coffee-dark)' }}>
             <div className="max-w-6xl mx-auto space-y-6">
                 <div className="flex justify-between items-start">
                     <div>
-                        <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--coffee-dark)' }}>
+                        <h1 className="text-3xl font-bold mb-2 text-[var(--coffee-white)]">
                             Gestión de Personal
                         </h1>
-                        <p className="text-gray-600">Administra garzones y personal de la cafetería</p>
+                        <p className="text-[var(--coffee-light)]">Administra garzones y personal de la cafetería</p>
                     </div>
                     <Dialog open={showDialog} onOpenChange={(open) => {
                         setShowDialog(open);
@@ -110,39 +110,40 @@ export default function Staff() {
                     }}>
                         <DialogTrigger asChild>
                             <Button
-                                className="shadow-lg"
-                                style={{ background: 'linear-gradient(135deg, var(--gold), #D4AF37)' }}
+                                className="shadow-lg text-[var(--coffee-dark)] font-bold"
+                                style={{ background: 'linear-gradient(135deg, var(--coffee-accent), #f59e0b)' }}
                             >
                                 <Plus className="w-4 h-4 mr-2" />
                                 Agregar Personal
                             </Button>
                         </DialogTrigger>
-                        <DialogContent className="max-w-md">
+                        <DialogContent className="max-w-md bg-[var(--coffee-beans)] border-[var(--coffee-medium)] text-[var(--coffee-cream)]">
                             <DialogHeader>
-                                <DialogTitle>
+                                <DialogTitle className="text-[var(--coffee-white)]">
                                     {editingStaff ? "Editar Personal" : "Nuevo Personal"}
                                 </DialogTitle>
                             </DialogHeader>
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="space-y-2">
-                                    <Label>Nombre Completo</Label>
+                                    <Label className="text-[var(--coffee-light)]">Nombre Completo</Label>
                                     <Input
                                         value={formData.name}
                                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                         placeholder="Ej: Juan Pérez"
                                         required
+                                        className="bg-[var(--coffee-dark)] border-[var(--coffee-medium)] text-[var(--coffee-white)]"
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label>Rol</Label>
+                                    <Label className="text-[var(--coffee-light)]">Rol</Label>
                                     <Select
                                         value={formData.role}
                                         onValueChange={(value) => setFormData({ ...formData, role: value })}
                                     >
-                                        <SelectTrigger>
+                                        <SelectTrigger className="bg-[var(--coffee-dark)] border-[var(--coffee-medium)] text-[var(--coffee-white)]">
                                             <SelectValue />
                                         </SelectTrigger>
-                                        <SelectContent>
+                                        <SelectContent className="bg-[var(--coffee-beans)] border-[var(--coffee-medium)] text-[var(--coffee-cream)]">
                                             <SelectItem value="Garzón">Garzón</SelectItem>
                                             <SelectItem value="Cajero">Cajero</SelectItem>
                                             <SelectItem value="Encargado">Encargado</SelectItem>
@@ -150,11 +151,12 @@ export default function Staff() {
                                     </Select>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label>Teléfono (opcional)</Label>
+                                    <Label className="text-[var(--coffee-light)]">Teléfono (opcional)</Label>
                                     <Input
                                         value={formData.phone}
                                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                         placeholder="+56 9 1234 5678"
+                                        className="bg-[var(--coffee-dark)] border-[var(--coffee-medium)] text-[var(--coffee-white)]"
                                     />
                                 </div>
                                 {editingStaff && (
@@ -164,17 +166,17 @@ export default function Staff() {
                                             id="active"
                                             checked={formData.active}
                                             onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
-                                            className="rounded"
+                                            className="rounded border-[var(--coffee-medium)] bg-[var(--coffee-dark)]"
                                         />
-                                        <Label htmlFor="active" className="cursor-pointer">
+                                        <Label htmlFor="active" className="cursor-pointer text-[var(--coffee-light)]">
                                             Personal activo
                                         </Label>
                                     </div>
                                 )}
                                 <Button
                                     type="submit"
-                                    className="w-full"
-                                    style={{ background: 'linear-gradient(135deg, var(--coffee-medium), var(--coffee-dark))' }}
+                                    className="w-full font-bold text-[var(--coffee-dark)]"
+                                    style={{ background: 'linear-gradient(135deg, var(--coffee-accent), #f59e0b)' }}
                                     disabled={createMutation.isPending || updateMutation.isPending}
                                 >
                                     {editingStaff ? "Actualizar" : "Agregar"}
@@ -189,15 +191,15 @@ export default function Staff() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                     >
-                        <Card className="border-0 shadow-lg">
+                        <Card className="border border-[var(--coffee-medium)] shadow-lg bg-[var(--coffee-beans)]">
                             <CardContent className="p-6">
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 rounded-xl bg-green-100">
-                                        <UserCheck className="w-6 h-6 text-green-600" />
+                                    <div className="p-3 rounded-xl bg-green-900/20">
+                                        <UserCheck className="w-6 h-6 text-green-400" />
                                     </div>
                                     <div>
-                                        <p className="text-sm text-gray-600">Personal Activo</p>
-                                        <p className="text-2xl font-bold" style={{ color: 'var(--coffee-dark)' }}>
+                                        <p className="text-sm text-[var(--coffee-light)]">Personal Activo</p>
+                                        <p className="text-2xl font-bold text-[var(--coffee-white)]">
                                             {activeStaff.length}
                                         </p>
                                     </div>
@@ -211,15 +213,15 @@ export default function Staff() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
                     >
-                        <Card className="border-0 shadow-lg">
+                        <Card className="border border-[var(--coffee-medium)] shadow-lg bg-[var(--coffee-beans)]">
                             <CardContent className="p-6">
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 rounded-xl bg-gray-100">
-                                        <UserX className="w-6 h-6 text-gray-600" />
+                                    <div className="p-3 rounded-xl bg-gray-900/20">
+                                        <UserX className="w-6 h-6 text-gray-400" />
                                     </div>
                                     <div>
-                                        <p className="text-sm text-gray-600">Personal Inactivo</p>
-                                        <p className="text-2xl font-bold text-gray-600">
+                                        <p className="text-sm text-[var(--coffee-light)]">Personal Inactivo</p>
+                                        <p className="text-2xl font-bold text-[var(--coffee-light)]">
                                             {inactiveStaff.length}
                                         </p>
                                     </div>
@@ -229,9 +231,9 @@ export default function Staff() {
                     </motion.div>
                 </div>
 
-                <Card className="border-0 shadow-lg">
-                    <CardHeader className="border-b border-amber-100" style={{ backgroundColor: 'var(--cream)' }}>
-                        <CardTitle style={{ color: 'var(--coffee-dark)' }}>
+                <Card className="border-0 shadow-lg bg-[var(--coffee-beans)] ring-1 ring-[var(--coffee-medium)]">
+                    <CardHeader className="border-b border-[var(--coffee-medium)] bg-[var(--coffee-dark)]/50">
+                        <CardTitle className="text-[var(--coffee-white)]">
                             Personal Activo
                         </CardTitle>
                     </CardHeader>
@@ -242,16 +244,15 @@ export default function Staff() {
                                     key={member.id}
                                     initial={{ opacity: 0, scale: 0.95 }}
                                     animate={{ opacity: 1, scale: 1 }}
-                                    className="p-5 rounded-xl border-2 border-amber-100 bg-white hover:border-amber-300 hover:shadow-md transition-all"
+                                    className="p-5 rounded-xl border border-[var(--coffee-medium)] bg-[var(--coffee-dark)] hover:border-[var(--coffee-accent)] hover:shadow-md transition-all"
                                 >
                                     <div className="flex items-start justify-between mb-3">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-12 h-12 rounded-full flex items-center justify-center"
-                                                style={{ backgroundColor: 'var(--coffee-light)' }}>
-                                                <UserCircle className="w-7 h-7 text-white" />
+                                            <div className="w-12 h-12 rounded-full flex items-center justify-center bg-[var(--coffee-medium)]">
+                                                <UserCircle className="w-7 h-7 text-[var(--coffee-white)]" />
                                             </div>
                                             <div>
-                                                <h3 className="font-bold text-lg" style={{ color: 'var(--coffee-dark)' }}>
+                                                <h3 className="font-bold text-lg text-[var(--coffee-cream)]">
                                                     {member.name}
                                                 </h3>
                                                 <Badge className={`${roleColors[member.role]} border mt-1`}>
@@ -263,17 +264,18 @@ export default function Staff() {
                                             size="sm"
                                             variant="ghost"
                                             onClick={() => handleEdit(member)}
+                                            className="text-[var(--coffee-light)] hover:text-[var(--coffee-accent)] hover:bg-[var(--coffee-medium)]/20"
                                         >
                                             <Pencil className="w-4 h-4" />
                                         </Button>
                                     </div>
                                     {member.phone && (
-                                        <p className="text-sm text-gray-600 mb-2">📱 {member.phone}</p>
+                                        <p className="text-sm text-[var(--coffee-light)] mb-2">📱 {member.phone}</p>
                                     )}
                                     <Button
                                         size="sm"
                                         variant="outline"
-                                        className="w-full border-red-300 text-red-600 hover:bg-red-50"
+                                        className="w-full border-red-500/50 text-red-400 hover:bg-red-900/20 hover:text-red-300"
                                         onClick={() => toggleActive(member)}
                                     >
                                         Desactivar
@@ -281,7 +283,7 @@ export default function Staff() {
                                 </motion.div>
                             ))}
                             {activeStaff.length === 0 && (
-                                <div className="col-span-2 text-center py-8 text-gray-400">
+                                <div className="col-span-2 text-center py-8 text-[var(--coffee-light)]">
                                     No hay personal activo
                                 </div>
                             )}
@@ -290,9 +292,9 @@ export default function Staff() {
                 </Card>
 
                 {inactiveStaff.length > 0 && (
-                    <Card className="border-0 shadow-lg">
-                        <CardHeader className="border-b border-gray-200 bg-gray-50">
-                            <CardTitle className="text-gray-600">
+                    <Card className="border-0 shadow-lg bg-[var(--coffee-beans)]/50 ring-1 ring-[var(--coffee-medium)]">
+                        <CardHeader className="border-b border-[var(--coffee-medium)] bg-[var(--coffee-dark)]/30">
+                            <CardTitle className="text-[var(--coffee-light)]">
                                 Personal Inactivo
                             </CardTitle>
                         </CardHeader>
@@ -303,18 +305,18 @@ export default function Staff() {
                                         key={member.id}
                                         initial={{ opacity: 0, scale: 0.95 }}
                                         animate={{ opacity: 1, scale: 1 }}
-                                        className="p-5 rounded-xl border-2 border-gray-200 bg-gray-50 opacity-75"
+                                        className="p-5 rounded-xl border border-[var(--coffee-medium)] bg-[var(--coffee-dark)] opacity-75"
                                     >
                                         <div className="flex items-start justify-between mb-3">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center">
-                                                    <UserCircle className="w-7 h-7 text-gray-500" />
+                                                <div className="w-12 h-12 rounded-full bg-[var(--coffee-medium)]/50 flex items-center justify-center">
+                                                    <UserCircle className="w-7 h-7 text-[var(--coffee-light)]" />
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-bold text-lg text-gray-600">
+                                                    <h3 className="font-bold text-lg text-[var(--coffee-light)]">
                                                         {member.name}
                                                     </h3>
-                                                    <Badge className="bg-gray-200 text-gray-600 border-gray-300 mt-1">
+                                                    <Badge className="bg-[var(--coffee-medium)] text-[var(--coffee-cream)] border-[var(--coffee-light)] mt-1">
                                                         {member.role}
                                                     </Badge>
                                                 </div>
@@ -323,6 +325,7 @@ export default function Staff() {
                                                 size="sm"
                                                 variant="ghost"
                                                 onClick={() => handleEdit(member)}
+                                                className="text-[var(--coffee-light)]"
                                             >
                                                 <Pencil className="w-4 h-4" />
                                             </Button>
@@ -330,7 +333,7 @@ export default function Staff() {
                                         <Button
                                             size="sm"
                                             variant="outline"
-                                            className="w-full border-green-300 text-green-600 hover:bg-green-50"
+                                            className="w-full border-green-500/50 text-green-400 hover:bg-green-900/20 hover:text-green-300"
                                             onClick={() => toggleActive(member)}
                                         >
                                             Reactivar

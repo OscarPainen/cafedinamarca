@@ -10,13 +10,13 @@ export default function StatCard({ title, value, icon: Icon, trend, trendUp, col
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
         >
-            <Card className="overflow-hidden border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <Card className="overflow-hidden border border-[var(--coffee-medium)] shadow-lg hover:shadow-xl transition-shadow duration-300 bg-[var(--coffee-beans)]">
                 <div className={`h-2 ${color}`} />
                 <div className="p-6">
                     <div className="flex justify-between items-start mb-4">
                         <div>
-                            <p className="text-sm font-medium text-gray-600 mb-1">{title}</p>
-                            <h3 className="text-3xl font-bold" style={{ color: 'var(--coffee-dark)' }}>
+                            <p className="text-sm font-medium text-[var(--coffee-light)] mb-1">{title}</p>
+                            <h3 className="text-3xl font-bold text-[var(--coffee-white)]">
                                 {value}
                             </h3>
                         </div>

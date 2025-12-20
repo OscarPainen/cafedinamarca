@@ -11,10 +11,10 @@ export default function ProductCard({ product, onAdd }) {
             transition={{ duration: 0.2 }}
         >
             <Card
-                className="overflow-hidden cursor-pointer border-2 border-transparent hover:border-amber-400 transition-all duration-300 shadow-md hover:shadow-xl"
+                className="overflow-hidden cursor-pointer border-2 border-transparent hover:border-[var(--coffee-accent)] transition-all duration-300 shadow-md hover:shadow-xl bg-[var(--coffee-beans)]"
                 onClick={() => onAdd(product)}
             >
-                <div className="aspect-square relative overflow-hidden bg-gradient-to-br from-amber-50 to-orange-50">
+                <div className="aspect-square relative overflow-hidden bg-[var(--coffee-dark)]">
                     {product.image_url ? (
                         <img
                             src={product.image_url}
@@ -23,18 +23,18 @@ export default function ProductCard({ product, onAdd }) {
                         />
                     ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                            <div className="text-6xl opacity-20">☕</div>
+                            <div className="text-6xl opacity-50 grayscale">☕</div>
                         </div>
                     )}
-                    <div className="absolute top-2 right-2 bg-white rounded-full p-2 shadow-lg">
-                        <Plus className="w-4 h-4" style={{ color: 'var(--coffee-dark)' }} />
+                    <div className="absolute top-2 right-2 bg-[var(--coffee-accent)] rounded-full p-2 shadow-lg">
+                        <Plus className="w-4 h-4 text-[var(--coffee-dark)]" />
                     </div>
                 </div>
                 <div className="p-4">
-                    <h3 className="font-bold text-lg mb-1" style={{ color: 'var(--coffee-dark)' }}>
+                    <h3 className="font-bold text-lg mb-1 text-[var(--coffee-cream)]">
                         {product.name}
                     </h3>
-                    <p className="text-sm text-gray-500">{product.category}</p>
+                    <p className="text-sm text-[var(--coffee-light)]">{product.category}</p>
                 </div>
             </Card>
         </motion.div>

@@ -70,13 +70,13 @@ export default function Dashboard() {
     }).sort((a, b) => b.cantidad - a.cantidad).slice(0, 5);
 
     return (
-        <div className="p-4 md:p-8 min-h-screen" style={{ backgroundColor: 'var(--bg-main)' }}>
+        <div className="p-4 md:p-8 min-h-screen bg-[var(--coffee-dark)]">
             <div className="max-w-7xl mx-auto space-y-8">
                 <div>
-                    <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--coffee-dark)' }}>
+                    <h1 className="text-4xl font-bold mb-2 text-[var(--coffee-white)]">
                         Dashboard
                     </h1>
-                    <p className="text-gray-600">
+                    <p className="text-[var(--coffee-light)]">
                         {format(new Date(), "EEEE, d 'de' MMMM 'de' yyyy", { locale: es })}
                     </p>
                 </div>
@@ -88,7 +88,8 @@ export default function Dashboard() {
                         icon={DollarSign}
                         trend={revenueTrend}
                         trendUp={todayRevenue >= yesterdayRevenue}
-                        color="bg-green-500"
+                        color="bg-[#2d5a27]" // custom green for dark mode
+                        className="bg-[var(--coffee-beans)] border-[var(--coffee-medium)] text-[var(--coffee-cream)]"
                     />
                     <StatCard
                         title="Ventas del Día"
@@ -96,26 +97,26 @@ export default function Dashboard() {
                         icon={Coffee}
                         trend={salesTrend}
                         trendUp={totalSalesCount >= yesterdaySalesCount}
-                        color="bg-amber-600"
+                        color="bg-[#d97706]"
                     />
                     <StatCard
                         title="Productos Activos"
                         value={products.filter(p => p.active).length}
                         icon={TrendingUp}
-                        color="bg-blue-500"
+                        color="bg-[#0369a1]"
                     />
                     <StatCard
                         title="Alertas de Stock"
                         value={lowStockIngredients.length}
                         icon={AlertTriangle}
-                        color="bg-red-500"
+                        color="bg-[#be123c]"
                     />
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-6">
-                    <Card className="shadow-lg border-0">
-                        <CardHeader className="border-b border-amber-100" style={{ backgroundColor: 'var(--cream)' }}>
-                            <CardTitle className="flex items-center gap-2" style={{ color: 'var(--coffee-dark)' }}>
+                    <Card className="shadow-lg border-[var(--coffee-medium)] bg-[var(--coffee-beans)]">
+                        <CardHeader className="border-b border-[var(--coffee-medium)] bg-[var(--coffee-dark)]">
+                            <CardTitle className="flex items-center gap-2 text-[var(--coffee-accent)]">
                                 <TrendingUp className="w-5 h-5" />
                                 Ventas de la Semana
                             </CardTitle>
@@ -123,31 +124,32 @@ export default function Dashboard() {
                         <CardContent className="pt-6">
                             <ResponsiveContainer width="100%" height={300}>
                                 <LineChart data={last7Days}>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="#f0e5d8" />
-                                    <XAxis dataKey="day" stroke="#8D6E63" />
-                                    <YAxis stroke="#8D6E63" />
+                                    <CartesianGrid strokeDasharray="3 3" stroke="var(--coffee-medium)" opacity={0.3} />
+                                    <XAxis dataKey="day" stroke="var(--coffee-light)" />
+                                    <YAxis stroke="var(--coffee-light)" />
                                     <Tooltip
                                         contentStyle={{
-                                            backgroundColor: '#fff',
-                                            border: '2px solid #B8860B',
-                                            borderRadius: '8px'
+                                            backgroundColor: 'var(--coffee-dark)',
+                                            border: '1px solid var(--coffee-accent)',
+                                            borderRadius: '8px',
+                                            color: 'var(--coffee-cream)'
                                         }}
                                     />
                                     <Line
                                         type="monotone"
                                         dataKey="ingresos"
-                                        stroke="#B8860B"
+                                        stroke="var(--coffee-accent)"
                                         strokeWidth={3}
-                                        dot={{ fill: '#B8860B', r: 5 }}
+                                        dot={{ fill: 'var(--coffee-accent)', r: 5 }}
                                     />
                                 </LineChart>
                             </ResponsiveContainer>
                         </CardContent>
                     </Card>
 
-                    <Card className="shadow-lg border-0">
-                        <CardHeader className="border-b border-amber-100" style={{ backgroundColor: 'var(--cream)' }}>
-                            <CardTitle className="flex items-center gap-2" style={{ color: 'var(--coffee-dark)' }}>
+                    <Card className="shadow-lg border-[var(--coffee-medium)] bg-[var(--coffee-beans)]">
+                        <CardHeader className="border-b border-[var(--coffee-medium)] bg-[var(--coffee-dark)]">
+                            <CardTitle className="flex items-center gap-2 text-[var(--coffee-accent)]">
                                 <Coffee className="w-5 h-5" />
                                 Productos Más Vendidos
                             </CardTitle>
@@ -155,17 +157,18 @@ export default function Dashboard() {
                         <CardContent className="pt-6">
                             <ResponsiveContainer width="100%" height={300}>
                                 <BarChart data={topProducts}>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="#f0e5d8" />
-                                    <XAxis dataKey="name" stroke="#8D6E63" />
-                                    <YAxis stroke="#8D6E63" />
+                                    <CartesianGrid strokeDasharray="3 3" stroke="var(--coffee-medium)" opacity={0.3} />
+                                    <XAxis dataKey="name" stroke="var(--coffee-light)" />
+                                    <YAxis stroke="var(--coffee-light)" />
                                     <Tooltip
                                         contentStyle={{
-                                            backgroundColor: '#fff',
-                                            border: '2px solid #5D4037',
-                                            borderRadius: '8px'
+                                            backgroundColor: 'var(--coffee-dark)',
+                                            border: '1px solid var(--coffee-accent)',
+                                            borderRadius: '8px',
+                                            color: 'var(--coffee-cream)'
                                         }}
                                     />
-                                    <Bar dataKey="cantidad" fill="#5D4037" radius={[8, 8, 0, 0]} />
+                                    <Bar dataKey="cantidad" fill="var(--coffee-medium)" radius={[8, 8, 0, 0]} />
                                 </BarChart>
                             </ResponsiveContainer>
                         </CardContent>
@@ -173,9 +176,9 @@ export default function Dashboard() {
                 </div>
 
                 {lowStockIngredients.length > 0 && (
-                    <Card className="shadow-lg border-2 border-red-200 bg-red-50">
-                        <CardHeader className="border-b border-red-200">
-                            <CardTitle className="flex items-center gap-2 text-red-700">
+                    <Card className="shadow-lg border-2 border-red-900/50 bg-red-950/20">
+                        <CardHeader className="border-b border-red-900/30">
+                            <CardTitle className="flex items-center gap-2 text-red-400">
                                 <AlertTriangle className="w-5 h-5" />
                                 Alertas de Inventario
                             </CardTitle>
@@ -183,9 +186,9 @@ export default function Dashboard() {
                         <CardContent className="pt-6">
                             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {lowStockIngredients.map(ing => (
-                                    <div key={ing.id} className="p-4 bg-white rounded-xl border border-red-200">
-                                        <h4 className="font-bold text-red-900 mb-1">{ing.name}</h4>
-                                        <p className="text-sm text-red-600">
+                                    <div key={ing.id} className="p-4 bg-[var(--coffee-dark)] rounded-xl border border-red-900/30">
+                                        <h4 className="font-bold text-red-400 mb-1">{ing.name}</h4>
+                                        <p className="text-sm text-red-300">
                                             Stock: {ing.current_stock} {ing.unit}
                                         </p>
                                         <p className="text-xs text-red-500">

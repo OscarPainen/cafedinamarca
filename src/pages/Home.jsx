@@ -13,7 +13,7 @@ export default function Home() {
             <Coffee className="w-10 h-10" />
           </div>
         </div>
-        <h1 className="text-4xl font-bold text-[var(--coffee-dark)]">Bienvenido a Café Dinamarca</h1>
+        <h1 className="text-4xl font-bold text-[var(--coffee-accent)]">Bienvenido a Del Reino Coffee</h1>
         <p className="text-xl text-gray-600 max-w-2xl">
           Sistema de gestión integral para punto de venta, inventario y administración de personal.
         </p>
