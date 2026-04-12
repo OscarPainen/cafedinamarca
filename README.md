@@ -1,102 +1,137 @@
-# Café Dinamarca - Sistema de Gestión
+# ☕ Café Dinamarca — Sistema de Gestión
 
-Este proyecto es una aplicación web moderna para la gestión integral de cafeterías. Incluye funcionalidades para Punto de Venta (POS), control de inventario, gestión de personal y un tablero de control (Dashboard) con estadísticas en tiempo real.
+Aplicación web para la gestión integral de una cafetería. Incluye Punto de Venta (POS), control de inventario, gestión de personal y dashboard con estadísticas en tiempo real.
 
-## 🚀 Tecnologías Principales
+Desarrollado como proyecto personal para explorar arquitecturas frontend modernas con React 19 y TanStack Query.
 
-El proyecto está construido sobre un stack moderno y eficiente:
+---
 
-*   **Frontend Core**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/) (Rendimiento optimizado y HMR).
-*   **Lenguaje**: Javascript (ES6+).
-*   **Estilos**: [Tailwind CSS](https://tailwindcss.com/) (Utilidades) + Variables CSS para theming consistente (`--coffee-dark`, `--cream`, etc.).
-*   **Componentes UI**:
-    *   Arquitectura basada en componentes funcionales.
-    *   [Radix UI](https://www.radix-ui.com/) (Primitivas accesibles headless) para componentes complejos como Dialogs, Selects, Tabs.
-    *   [Lucide React](https://lucide.dev/) para iconos vectoriales consistentes.
-*   **Gestión de Estado y Data**: [@tanstack/react-query](https://tanstack.com/query/latest) (Gestión de estado asíncrono, caching y sincronización de datos).
-*   **Validación y Utilidades**: `clsx` y `tailwind-merge` para gestión dinámica de clases.
-*   **Gráficos**: [Recharts](https://recharts.org/) para visualización de datos en el Dashboard.
-*   **Enrutamiento**: `react-router-dom` v6+.
+## ¿Qué hace este proyecto?
 
-## 📂 Estructura del Proyecto
+- 🛒 **POS (Punto de Venta):** selección de productos por categoría, carrito y procesamiento de ventas
+- 📊 **Dashboard:** KPIs en tiempo real (ventas diarias, productos más vendidos, alertas de stock bajo)
+- 📦 **Inventario:** CRUD de ingredientes con control de stock mínimo y proveedores
+- 👥 **Personal:** gestión de empleados y roles
+- 🧾 **Historial de ventas:** registro y consulta de transacciones
 
-La estructura sigue un patrón modular y organizado:
+---
+
+## Stack tecnológico
+
+| Área | Tecnología |
+|---|---|
+| **Framework** | React 19 + Vite |
+| **Lenguaje** | JavaScript ES6+ |
+| **Estilos** | Tailwind CSS + variables CSS personalizadas |
+| **Componentes UI** | Radix UI (headless) + Lucide React |
+| **Estado y datos** | TanStack React Query |
+| **Gráficos** | Recharts |
+| **Enrutamiento** | React Router v6 |
+
+---
+
+## 📁 Estructura del proyecto
 
 ```
 src/
-├── api/             # Capa de comunicación de datos
-│   └── base44Client.js  # Cliente API simulado (Mock) usando LocalStorage
-├── components/      # Componentes reutilizables
-│   ├── ui/              # Componentes base (Botones, Inputs, Cards - estilo Shadcn)
-│   ├── dashboard/       # Componentes específicos del Dashboard
-│   └── pos/             # Componentes específicos del Punto de Venta
-├── pages/           # Vistas principales de la aplicación
-│   ├── Dashboard.jsx    # Tablero de control y estadísticas
-│   ├── Home.jsx         # Página de inicio / Landing interna
-│   ├── Inventory.jsx    # Gestión de ingredientes y stock
-│   ├── POS.jsx          # Punto de Venta (Carrito, Checkout)
-│   ├── Products.jsx     # Gestión de productos (CRUD)
-│   ├── Sales.jsx        # Historial de ventas
-│   └── Staff.jsx        # Gestión de empleados y roles
-├── entities/        # Definiciones de esquema / tipos (Documentación)
-├── Layout.jsx       # Layout principal (Sidebar + Contenedor de contenido)
-└── utils.js         # Funciones de utilidad globales (cn, formatters)
+├── api/
+│   └── base44Client.js      # API simulada con localStorage
+├── components/
+│   ├── ui/                  # Componentes base (Botones, Inputs, Cards)
+│   ├── dashboard/           # Componentes del Dashboard
+│   └── pos/                 # Componentes del Punto de Venta
+├── pages/
+│   ├── Dashboard.jsx        # Tablero de control y KPIs
+│   ├── POS.jsx              # Punto de Venta
+│   ├── Inventory.jsx        # Gestión de stock e ingredientes
+│   ├── Products.jsx         # CRUD de productos
+│   ├── Sales.jsx            # Historial de ventas
+│   └── Staff.jsx            # Gestión de personal
+├── entities/                # Definiciones de esquema y tipos
+├── Layout.jsx               # Layout principal (Sidebar + contenido)
+└── utils.js                 # Utilidades globales
 ```
 
-## 🛠️ Instalación y Ejecución
+---
 
-1.  **Requisitos Previos**:
-    *   Node.js (versión 18+ recomendada)
-    *   npm
+## 🚀 Instalación y ejecución
 
-2.  **Instalar dependencias**:
-    ```bash
-    npm install
-    ```
+### Requisitos previos
+- Node.js 18+
+- npm
 
-3.  **Iniciar servidor de desarrollo**:
-    ```bash
-    npm run dev
-    ```
-    La aplicación estará disponible típicamente en `http://localhost:5173`.
+### Pasos
 
-4.  **Compilar para producción**:
-    ```bash
-    npm run build
-    ```
+1. **Clonar el repositorio**
+```bash
+git clone https://github.com/OscarPainen/nombre-del-repo.git
+cd cafe-dinamarca
+```
 
-## 🧩 Módulos Principales
+2. **Instalar dependencias**
+```bash
+npm install
+```
 
-### 1. Punto de Venta (POS)
-*   **Ruta**: `/pos`
-*   **Funcionalidad**: Permite seleccionar productos por categoría, añadirlos a un carrito, ajustar cantidades y procesar ventas.
-*   **Técnico**: Utiliza estado local complejo para el carrito y `useMutation` para persistir la venta.
+3. **Iniciar servidor de desarrollo**
+```bash
+npm run dev
+```
 
-### 2. Dashboard
-*   **Ruta**: `/dashboard`
-*   **Funcionalidad**: Muestra KPIs críticos (Ventas diarias, Productos más vendidos, Alertas de Stock bajo).
-*   **Técnico**: Agrega datos en tiempo real procesando las ventas almacenadas mediante `recharts`.
+La aplicación estará disponible en `http://localhost`
 
-### 3. Inventario
-*   **Ruta**: `/inventory`
-*   **Funcionalidad**: CRUD de ingredientes, control de stock mínimo y proveedores.
-*   **Técnico**: Validación de stock bajo automática.
-
-### 4. API Simulada (`base44Client.js`)
-Dado que es un entorno de demostración, el backend se simula completamente en el frontend:
-*   **Persistencia**: Usa `localStorage` del navegador.
-*   **Latencia**: Simula retardos de red (300ms) para demostrar estados de carga (loading states) en la UI.
-*   **Entidades**: `Product`, `Sale`, `Staff`, `Ingredient`.
-*   **Seed Data**: Al iniciarse por primera vez, precarga datos de ejemplo.
-
-## 🎨 Sistema de Diseño
-
-El proyecto utiliza una paleta de colores personalizada definida en `index.css`:
-*   `--coffee-dark` (#4a3b32): Primario, textos fuertes.
-*   `--coffee-medium` (#8D6E63): Secundario, acentos interactivos.
-*   `--coffee-light` (#e6ded5): Bordes, fondos sutiles.
-*   `--cream` (#f8f5f2): Fondo principal de la aplicación.
-*   `--gold` (#D4AF37): Elementos destacados y premium.
+4. **Build de producción**
+```bash
+npm run build
+```
 
 ---
-Desarrollado para Café Dinamarca.
+
+## 🧩 Módulos principales
+
+### Punto de Venta (`/pos`)
+Selección de productos por categoría, gestión de carrito y procesamiento de ventas. Usa estado local para el carrito y `useMutation` de TanStack Query para persistir cada venta.
+
+### Dashboard (`/dashboard`)
+Agrega y visualiza datos de ventas en tiempo real usando Recharts. Muestra alertas automáticas de stock bajo.
+
+### Inventario (`/inventory`)
+CRUD completo de ingredientes con validación automática de stock mínimo.
+
+---
+
+## 🗄️ API simulada
+
+El proyecto no requiere backend. Los datos se persisten en `localStorage` del navegador:
+
+- **Persistencia:** `localStorage`
+- **Latencia simulada:** 300ms para representar estados de carga reales
+- **Entidades:** `Product`, `Sale`, `Staff`, `Ingredient`
+- **Seed data:** precarga datos de ejemplo en el primer inicio
+
+Esto permite demostrar el comportamiento completo de la aplicación sin infraestructura adicional.
+
+---
+
+## 🎨 Sistema de diseño
+
+Paleta de colores personalizada definida en `index.css`:
+
+| Variable | Color | Uso |
+|---|---|---|
+| `--coffee-dark` | `#4a3b32` | Textos principales |
+| `--coffee-medium` | `#8D6E63` | Acentos interactivos |
+| `--coffee-light` | `#e6ded5` | Bordes y fondos sutiles |
+| `--cream` | `#f8f5f2` | Fondo principal |
+| `--gold` | `#D4AF37` | Elementos destacados |
+
+---
+
+## Autor
+
+**Oscar Andrés Painen Briones**  
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Oscar%20Painen-blue?logo=linkedin)](https://www.linkedin.com/in/oscarpainenbriones/)
+
+---
+
+*Desarrollado con React 19, Vite y herramientas del ecosistema JavaScript.*
