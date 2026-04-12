@@ -16,7 +16,7 @@ Desarrollado como proyecto personal para explorar arquitecturas frontend moderna
 
 ---
 
-## Stack tecnológico
+## Stack
 
 | Área | Tecnología |
 |---|---|
@@ -100,16 +100,15 @@ CRUD completo de ingredientes con validación automática de stock mínimo.
 
 ---
 
-## 🗄️ API simulada
+## 🗄️ API
 
-El proyecto no requiere backend. Los datos se persisten en `localStorage` del navegador:
+El backend del proyecto esta en desarrollo. Los datos se persisten en `localStorage` del navegador:
 
 - **Persistencia:** `localStorage`
-- **Latencia simulada:** 300ms para representar estados de carga reales
 - **Entidades:** `Product`, `Sale`, `Staff`, `Ingredient`
 - **Seed data:** precarga datos de ejemplo en el primer inicio
 
-Esto permite demostrar el comportamiento completo de la aplicación sin infraestructura adicional.
+Esto permite demostrar el comportamiento completo de la aplicación.
 
 ---
 
