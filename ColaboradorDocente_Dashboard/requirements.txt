@@ -1,0 +1,5 @@
+pandas
+duckdb
+streamlit
+plotly
+python-calamine   # lectura de xlsx en ingesta/ (Rust; sin openpyxl en runtime)

@@ -1,0 +1,20 @@
+# === Datos reales (PII: RUT, nombres, remuneraciones) — NUNCA versionar ===
+data_dashboard/
+dashboard.duckdb
+*.duckdb
+*.duckdb.wal
+
+# Usa data_example/ (muestra anonimizada) como dataset versionable.
+
+# === Python ===
+.venv/
+__pycache__/
+*.pyc
+
+# === Salidas generadas ===
+examples_out/
+
+# === Config local del entorno ===
+.claude/settings.local.json
+.streamlit/secrets.toml
+.env
